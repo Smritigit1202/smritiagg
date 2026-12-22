@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smriti Aggarwal — AI Product & Analytics</title>
+<meta name="description" content="Smriti Aggarwal, Associate Product Manager and B.Tech graduate building AI products and turning product data into decisions.">
+<meta name="theme-color" content="#07070f">
+<meta property="og:title" content="Smriti Aggarwal — AI Product & Analytics">
+<meta property="og:description" content="I build AI products and turn product data into decisions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://smritigit1202.github.io/smritiagg/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307070f'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='700' fill='%23a070ff' text-anchor='middle'%3ESA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
+<style>
+:root{
+  --bg:#07070f; --card:rgba(19,16,32,.72); --purple:#a070ff; --purple2:#cdb2ff;
+  --text:#efe9ff; --muted:rgba(208,190,255,.72); --faint:rgba(180,150,255,.5);
+  --border:rgba(140,90,255,.22); --border2:rgba(160,112,255,.55);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(120,80,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(120,80,255,.045) 1px,transparent 1px);
+  background-size:48px 48px}
+body::after{content:'';position:fixed;top:-150px;left:50%;transform:translateX(-50%);width:680px;height:420px;pointer-events:none;
+  background:radial-gradient(ellipse,rgba(120,60,255,.19),transparent 70%)}
+a{color:var(--purple2)}
+:focus-visible{outline:2px solid var(--purple);outline-offset:3px;border-radius:8px}
+.wrap{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:0 20px}
+
+/* Side nav */
+.hamburger{position:fixed;top:18px;left:18px;z-index:1000;width:42px;height:42px;border-radius:11px;cursor:pointer;
+  background:rgba(14,12,26,.9);border:1px solid var(--border2);display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center}
+.hamburger span{width:17px;height:1.5px;background:var(--purple);border-radius:2px;transition:.3s}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.side-nav{position:fixed;top:0;left:0;height:100dvh;width:255px;z-index:999;padding:82px 22px 30px;
+  background:rgba(10,8,20,.97);border-right:1px solid var(--border);transform:translateX(-102%);transition:transform .35s}
+.side-nav.open{transform:none}
+.side-nav p{font:700 10px 'Syne';letter-spacing:2.5px;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+.side-link{display:flex;gap:11px;align-items:center;width:100%;text-align:left;padding:11px 13px;margin-bottom:5px;
+  border-radius:10px;border:1px solid transparent;background:none;color:var(--muted);font:500 14px 'DM Sans';cursor:pointer}
+.side-link:hover,.side-link.active{background:rgba(140,90,255,.13);border-color:var(--border);color:#eadfff}
+.overlay{display:none;position:fixed;inset:0;z-index:998;background:rgba(0,0,0,.45)}
+.overlay.open{display:block}
+
+/* Hero — one clean screen */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:72px 0 46px}
+.greeting{font:700 11.5px 'Syne';letter-spacing:4px;text-transform:uppercase;color:var(--faint)}
+h1{font:800 clamp(40px,8vw,64px)/1.05 'Syne';letter-spacing:-1.4px;margin:9px 0 7px}
+h1 .accent{color:var(--purple)}
+.role{color:var(--purple2);font-size:clamp(16px,2.6vw,19px);font-weight:500;min-height:29px}
+.cursor{display:inline-block;width:2px;height:16px;background:var(--purple);margin-left:3px;vertical-align:-2px;animation:blink .75s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.photo-wrap{position:relative;width:158px;height:158px;margin:28px 0 18px}
+.photo-ring{position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(140,90,255,.22);animation:spin 14s linear infinite}
+.photo-ring::before{content:'';position:absolute;top:-1px;left:30%;width:40%;height:2px;background:var(--purple);border-radius:2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo{width:158px;height:158px;border-radius:50%;overflow:hidden;border:2px solid rgba(140,90,255,.45);
+  background:linear-gradient(145deg,#1a1030,#0d0820);box-shadow:0 0 42px rgba(120,60,255,.28)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Small contact icons below photo */
+.icon-row{display:flex;gap:16px;justify-content:center;margin-bottom:26px}
+.icon-item{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none}
+.icon-item span{font-size:10.5px;font-weight:600;letter-spacing:.4px;color:var(--purple2)}
+.icon-btn{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  border:1.5px solid var(--border2);background:rgba(140,90,255,.16);color:#f0e7ff;transition:.2s}
+.icon-btn svg{width:21px;height:21px;display:block}
+.icon-item:hover .icon-btn{background:rgba(140,90,255,.3);transform:translateY(-2px);box-shadow:0 0 18px rgba(140,90,255,.35)}
+.intro{max-width:640px;color:var(--muted);font-size:15.5px;margin-bottom:32px}
+.intro strong{color:#eadfff}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:640px}
+.pill{display:inline-flex;gap:6px;align-items:center;padding:9px 17px;border-radius:999px;cursor:pointer;
+  background:rgba(18,12,36,.92);border:1px solid rgba(140,90,255,.34);color:rgba(212,190,255,.92);
+  font:500 13px 'DM Sans';transition:.2s}
+.pill:hover{border-color:var(--border2);color:#fff}
+.pill.active{background:rgba(140,90,255,.26);border-color:var(--border2);color:#fff;box-shadow:0 0 16px rgba(140,90,255,.22)}
+.hint{margin-top:14px;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--faint);font-family:'Syne'}
+
+/* One section at a time */
+.section{display:none;max-width:760px;margin:0 auto;padding:6px 0 70px;scroll-margin-top:22px}
+.section.active{display:block;animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sec-head{display:flex;align-items:center;gap:10px;padding-bottom:14px;margin-bottom:24px;border-bottom:1px solid var(--border)}
+.sec-head i{color:var(--purple);font-size:19px}
+.sec-head h2{font:700 21px 'Syne'}
+.subhead{font:700 13px 'Syne';letter-spacing:1.6px;text-transform:uppercase;color:var(--purple2);margin:30px 0 14px}
+.subhead:first-of-type{margin-top:0}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:21px 22px;margin-bottom:13px}
+.card:hover{border-color:var(--border2)}
+.card-title{font:700 15.5px 'Syne';color:#ddc9ff}
+.card-sub{font-size:12px;color:var(--faint);margin:3px 0 10px}
+.card-text{font-size:13.8px;color:var(--muted)}
+.card-text ul{margin-left:17px}
+.card-text li{margin-bottom:6px}
+.card-text strong{color:#eadfff}
+.badge{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#ddc9ff;
+  background:rgba(140,90,255,.16);border:1px solid var(--border2);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+
+/* Skills — easy to read */
+.skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:20px}
+.skill-card h3{font:700 15px 'Syne';color:#ddc9ff;margin-bottom:5px}
+.skill-card p{font-size:12.8px;color:var(--muted);margin-bottom:13px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:rgba(140,90,255,.09);border:1px solid rgba(140,90,255,.24);border-radius:999px;padding:4px 11px;font-size:11.5px;color:rgba(212,190,255,.92)}
+
+/* Projects */
+.featured{background:linear-gradient(145deg,rgba(123,63,242,.22),rgba(14,12,26,.88) 60%);border-color:var(--border2)}
+.project-note{font-size:12.5px;color:var(--faint);margin:22px 0 14px;text-align:center}
+.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.project{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:15px;padding:19px;transition:.2s}
+.project:hover{border-color:var(--border2);transform:translateY(-2px)}
+.project-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.rank{font:800 11.5px 'Syne';color:var(--purple);letter-spacing:1px}
+.cat{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#ddc9ff;
+  border:1px solid var(--border);background:rgba(140,90,255,.11);padding:2px 8px;border-radius:999px;margin-left:4px}
+.project h3{font:700 14.5px/1.4 'Syne';color:#e4d6ff;margin-bottom:6px}
+.project p{font-size:12.8px;color:var(--muted);flex:1}
+.meta{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--faint);margin:13px 0}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{display:inline-flex;gap:6px;align-items:center;text-decoration:none;font-size:12px;font-weight:700;
+  padding:7px 13px;border-radius:999px;border:1px solid var(--border2);color:#eadfff;background:rgba(140,90,255,.09)}
+.links a.live{background:linear-gradient(135deg,#7b3ff2,#a070ff);color:#fff;border-color:transparent}
+.skeleton{min-height:175px;border-radius:15px;border:1px solid var(--border);
+  background:linear-gradient(100deg,rgba(140,90,255,.05) 40%,rgba(140,90,255,.14) 50%,rgba(140,90,255,.05) 60%);
+  background-size:200% 100%;animation:shimmer 1.3s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+
+/* Awards + leadership */
+.item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(140,90,255,.1)}
+.item:last-child{border-bottom:none}
+.item-icon{width:35px;height:35px;flex-shrink:0;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  background:rgba(140,90,255,.11);border:1px solid var(--border);color:var(--purple)}
+.item-title{font-size:13.8px;font-weight:700;color:#ddc9ff}
+.item-desc{font-size:12.6px;color:var(--muted)}
+
+/* Contact form */
+form{display:grid;gap:13px}
+label{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--purple2)}
+input,textarea{width:100%;margin-top:6px;padding:13px 15px;border-radius:12px;border:1px solid var(--border);
+  background:rgba(10,8,20,.75);color:var(--text);font:400 14px 'DM Sans';resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--border2);box-shadow:0 0 0 3px rgba(140,90,255,.16)}
+.send-btn{justify-self:start;cursor:pointer;border:none;border-radius:999px;padding:12px 24px;
+  background:linear-gradient(135deg,#7b3ff2,#a070ff);color:#fff;font:700 13.5px 'DM Sans'}
+.send-btn:hover{box-shadow:0 0 18px rgba(140,90,255,.35)}
+.direct{margin-top:18px;font-size:13px;color:var(--muted);text-align:center}
+footer{position:relative;z-index:1;text-align:center;color:var(--faint);font-size:12px;padding:10px 20px 34px}
+@media(max-width:640px){.skill-grid,.project-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}}
+</style>
+</head>
+<body>
+
+<button class="hamburger" id="ham" aria-label="Open navigation" aria-expanded="false">
+  <span></span><span></span><span></span>
+</button>
+<div class="overlay" id="overlay"></div>
+<nav class="side-nav" id="sidenav" aria-label="Site navigation">
+  <p>Navigate</p>
+  <button class="side-link" data-section="experience"><i class="ti ti-briefcase"></i> Experience</button>
+  <button class="side-link" data-section="skills"><i class="ti ti-chart-dots-3"></i> Skills</button>
+  <button class="side-link" data-section="projects"><i class="ti ti-rocket"></i> Projects</button>
+  <button class="side-link" data-section="research"><i class="ti ti-book"></i> Research</button>
+  <button class="side-link" data-section="awards"><i class="ti ti-trophy"></i> Awards &amp; Leadership</button>
+  <button class="side-link" data-section="contact"><i class="ti ti-mail"></i> Contact</button>
+</nav>
+
+<main class="wrap">
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <p class="greeting">Hi, I'm</p>
+    <h1>Smriti <span class="accent">Aggarwal</span></h1>
+    <p class="role"><span id="typed">Associate Product Manager</span><span class="cursor" aria-hidden="true"></span></p>
+
+    <div class="photo-wrap">
+      <div class="photo-ring" aria-hidden="true"></div>
+      <div class="photo"><img src="IMG_1668.jpeg" alt="Portrait of Smriti Aggarwal" width="158" height="158"></div>
+    </div>
+
+    <!-- Small contact icons below photo -->
+    <div class="icon-row">
+      <a class="icon-item" href="https://github.com/Smritigit1202" target="_blank" rel="noopener" aria-label="GitHub"><span class="icon-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.27.41.36.78 1.06 0 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></span><span>GitHub</span></a>
+      <a class="icon-item" href="https://www.linkedin.com/in/smriti-aggarwal-94210825a/" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="icon-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg></span><span>LinkedIn</span></a>
+      <a class="icon-item" id="resumeBtn" href="https://drive.google.com/drive/folders/19eBP3cibSw54R2JVkjJAzcCI7VYCglB8?usp=drive_link" target="_blank" rel="noopener" aria-label="View resume"><span class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span><span>Resume</span></a>
+      <a class="icon-item" href="mailto:smritiaggarwal1202@gmail.com" aria-label="Email Smriti"><span class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span>Email</span></a>
+    </div>
+
+    <p class="intro">
+      I build <strong>AI products</strong> and turn product data into decisions — discovery, PRDs, funnel &amp; cohort analysis,
+      experimentation and automation. I'm a <strong>B.Tech graduate</strong> and currently an <strong>Associate Product Manager</strong>;
+      previously, I worked with the co-founder at <strong>Magicpin</strong> on growth and AI automation.
+      <strong>Let's connect to discuss further.</strong>
+    </p>
+
+    <nav class="pills" aria-label="Explore sections">
+      <button class="pill" data-section="experience"><i class="ti ti-briefcase"></i> Experience</button>
+      <button class="pill" data-section="skills"><i class="ti ti-chart-dots-3"></i> Skills</button>
+      <button class="pill" data-section="projects"><i class="ti ti-rocket"></i> Projects</button>
+      <button class="pill" data-section="research"><i class="ti ti-book"></i> Research</button>
+      <button class="pill" data-section="awards"><i class="ti ti-trophy"></i> Awards &amp; Leadership</button>
+      <button class="pill" data-section="contact"><i class="ti ti-mail"></i> Contact</button>
+    </nav>
+    <p class="hint">Tap a section to explore</p>
+  </header>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section class="section" id="section-experience">
+    <div class="sec-head"><i class="ti ti-briefcase"></i><h2>Experience</h2></div>
+
+    <article class="card">
+      <div class="card-title">Associate Product Manager — Ritmo Automation Solutions</div>
+      <div class="card-sub">July 2026 – Present</div>
+      <div class="card-text"><ul>
+        <li>Work <strong>cross-functionally with 4 teams</strong> and have helped deliver <strong>50+ projects</strong>, from requirements to release.</li>
+        <li>Analyse product, sales and operational data with <strong>SQL and Excel</strong> to find trends and improvement opportunities.</li>
+        <li>Build <strong>Power BI dashboards</strong> for revenue, inventory, costs and operational KPIs.</li>
+        <li>Partner with engineering on product requirements and technical specifications, including AutoCAD-based design workflows; run customer and competitor research.</li>
+      </ul></div>
+    </article>
+
+    <article class="card">
+      <div class="card-title">AI Analyst Intern (Vera) — Magicpin</div>
+      <div class="card-sub">March 2026 – July 2026 · <a href="https://drive.google.com/drive/folders/1J1ZF5JBXRtR8TKDvo-Dw-NUdEk-atEm1?usp=sharing" target="_blank" rel="noopener">Certificate</a></div>
+      <div class="card-text"><ul>
+        <li>Worked directly with the <strong>co-founder</strong> on growth and search optimisation (Solr); built analytics with <strong>Python, SQL, BigQuery and APIs</strong>.</li>
+        <li>Automated manual workflows using <strong>Anthropic Claude, agentic AI and fine-tuned ML/NLP models</strong>; bridged technical and sales teams for Ads product operations.</li>
+        <li>Built <strong>Looker Studio dashboards</strong> on revenue, lead generation, campaigns and user behaviour — helping lift monthly revenue by <strong>₹20 lakh+</strong>.</li>
+      </ul></div>
+    </article>
+
+    <article class="card">
+      <div class="card-title">Neuro Game Development Intern — DRID</div>
+      <div class="card-sub">May 2025 – July 2025 · <a href="https://drive.google.com/drive/folders/1Dy2H5oTIi9Le8n2q56prDrIQrddKPF8H?usp=sharing" target="_blank" rel="noopener">Certificate</a></div>
+      <div class="card-text"><ul>
+        <li>Built AI-powered cognitive games (Stroop, memory test) with <strong>Python, OpenCV and AWS</strong> for ADHD and memory-impaired users.</li>
+        <li>Analysed response times across <strong>50+ trials</strong>; co-authored the Springer conference paper on cognitive testing.</li>
+      </ul></div>
+    </article>
+
+    <article class="card">
+      <div class="card-title">Market Strategy Analyst Intern — CybraneX</div>
+      <div class="card-sub">May 2024 – August 2024 · <a href="https://drive.google.com/drive/folders/1vQjJ3xhe74tfm80iz0wBUpQd3D7ae4Ls" target="_blank" rel="noopener">Certificate</a></div>
+      <div class="card-text"><ul>
+        <li>Prepared a <strong>₹10 lakh+ Quantum Lab budget</strong> and analysed business and campaign performance in <strong>Power BI</strong> for data-backed growth strategy.</li>
+      </ul></div>
+    </article>
+
+    <article class="card">
+      <div class="card-title">B.Tech — Jaypee Institute of Information Technology</div>
+      <div class="card-sub">2022 – 2026 · CGPA 7.82/10</div>
+    </article>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section class="section" id="section-skills">
+    <div class="sec-head"><i class="ti ti-chart-dots-3"></i><h2>Skills</h2></div>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <h3>Product</h3>
+        <p>Finding the right problem, then deciding what to build first.</p>
+        <div class="tags"><span class="tag">Product Discovery</span><span class="tag">PRDs</span><span class="tag">Roadmapping</span><span class="tag">RICE</span><span class="tag">MoSCoW</span><span class="tag">A/B Testing</span><span class="tag">User Research</span><span class="tag">User Stories</span><span class="tag">Agile</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>Analytics</h3>
+        <p>Measuring funnels, cohorts and revenue — honestly, with clear definitions.</p>
+        <div class="tags"><span class="tag">Funnel Analysis</span><span class="tag">Cohort Analysis</span><span class="tag">Retention</span><span class="tag">Segmentation</span><span class="tag">SQL</span><span class="tag">BigQuery</span><span class="tag">Power BI</span><span class="tag">Looker Studio</span><span class="tag">Advanced Excel</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>AI &amp; Automation</h3>
+        <p>Building AI workflows that remove manual work and support better decisions.</p>
+        <div class="tags"><span class="tag">Agentic AI</span><span class="tag">Anthropic Claude</span><span class="tag">RAG</span><span class="tag">Prompt Engineering</span><span class="tag">NLP</span><span class="tag">Deep Learning</span><span class="tag">ML Evaluation</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>Tools &amp; Technical</h3>
+        <p>Hands-on with frontend, data and engineering teams — I can build what I spec.</p>
+        <div class="tags"><span class="tag">Frontend</span><span class="tag">React</span><span class="tag">CSS</span><span class="tag">HTML</span><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">MySQL</span><span class="tag">Databricks</span><span class="tag">Postman</span><span class="tag">Figma</span><span class="tag">Django</span><span class="tag">Git</span><span class="tag">C++</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section class="section" id="section-projects">
+    <div class="sec-head"><i class="ti ti-rocket"></i><h2>Projects</h2></div>
+
+    <!-- TheProductDeck stays at the top -->
+    <article class="card featured">
+      <span class="badge">Top Project · Live AI Product</span>
+      <div class="card-title">TheProductDeck — AI analytics &amp; deck builder for PMs</div>
+      <div class="card-sub">Private repository · Public live product</div>
+      <div class="card-text">
+        PMs lose hours turning raw data into a story leadership can act on. Upload any CSV and state your goal:
+        TheProductDeck asks clarifying questions, calculates the analysis in code (so numbers are never AI-guessed),
+        builds charts and funnel/cohort views, and uses AI for insights, personas, north-star/metric trees, A/B testing,
+        RICE prioritisation and a PM toolkit — then exports a ready-to-present deck. A shipped AI product, end to end.
+        <div class="links" style="margin-top:15px">
+          <a class="live" href="https://theproductdeck.onrender.com/" target="_blank" rel="noopener"><i class="ti ti-external-link"></i> Live link</a>
+          <a href="https://github.com/Smritigit1202" target="_blank" rel="noopener"><i class="ti ti-brand-github"></i> GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <p class="project-note" id="projectStatus">My top 10 GitHub projects for product, AI and analytics — updated automatically.</p>
+    <!-- Hard-coded top 10: visible immediately, even if the GitHub API is slow or unavailable.
+         When the API responds, JavaScript re-ranks and refreshes this list automatically. -->
+    <div class="project-grid" id="projectGrid">
+      <article class="project">
+        <div class="project-top"><span class="rank">#1</span><span><span class="cat">product</span><span class="cat">analytics</span></span></div>
+        <h3>SpendOptix — Inventory Explorer</h3><p>Media planners struggle to compare ad inventory when half the numbers are estimates. I built a live explorer to filter inventory and audiences, compare CPM and metro reach, and shortlist options — with known vs estimated data clearly labelled, so every decision shows how much it can be trusted.</p>
+        <div class="links">
+          <a href="https://github.com/Smritigit1202/SpendOptix-Inventory-Explorer" target="_blank" rel="noopener"><i class="ti ti-brand-github"></i> Repo link</a>
+        <a class="live" href="https://smritigit1202.github.io/SpendOptix-Inventory-Explorer/" target="_blank" rel="noopener"><i class="ti ti-external-link"></i> Live link</a>
+        </div>
+      </article>
+      <article class="project">
+        <div class="project-top"><span class="rank">#2</span><span><span class="cat">product</span><span class="cat">ai</span><span class="cat">analytics</span></span></div>
+        <h3>SidelineReel — AI Highlight Assignment</h3><p>AI player identification in youth-sports highlights will sometimes be wrong — the product question is what happens then. I wrote the PRD and roadmap, defined funnel metrics honestly, and prototyped confidence thresholds that route uncertain identifications to human review before anything is published.</p>
+        <div class="links">
+          <a href="https://github.com/Smritigit1202/Ajaia-AI-video-Detection-" target="_blank" rel="noopener"><i class="ti ti-brand-github"></i> Repo link</a>
+        <a class="live" href="https://smritigit1202.github.io/Ajaia-AI-video-Detection-/" target="_blank" rel="noopener"><i class="ti ti-external-link"></i> Live link</a>
+        </div>
+      </article>
+      <article class="project">
+        <div class="project-top"><span class="rank">#3</span><span><span class="cat">analytics</span><span class="cat">product</span></span></div>
+        <h3>SpendOptix — Inventory Data Trust Audit</h3><p>Ad inventory data cannot be trusted blindly. I audited sellers against ads.txt, app-ads.txt and Google sellers.json, then classified each as Verified, Provisional or Insufficient-Data — a trust framework a buyer can actually act on.</p>
+        <div class="links">
+          <a href="https://github.com/Smritigit1202/SpendOptix-Assignment" target="_blank" rel="noopener"><i class="ti ti-brand-github"></i> Repo link</a>
+        </div>
+      </article>
+      <article class="project">
+        <div class="project-top"><span class="rank">#4</span><span><span class="cat">analytics</span><span class="cat">product</span></span></div>
+        <h3>E-Commerce Sales Intelligence Dashboard</h3><p>A Power BI dashboard over 500+ orders and 1,500+ transactions, with region and time filters for revenue, profit and AOV. I paired it with a PRD and roadmap, turning a reporting exercise into product decisions about where growth is really coming from.</p>
+        <div class="links">
+          <a href="https://github.com/Smritigit1202/E-Commerce-Sales-Analysis-" target="_blank" rel="noopener"><i class="ti ti-brand-github"></i> Repo link</a>
+        </div>
+      </article>
+      <article class="project">
+        <div class="project-top"><span class="rank">#5</span><span><span class="cat">analytics</span></span></div>
+        <h3>Customer Purchase Analytics — Fashion</h3><p>Fashion-retail purchase analysis with findings a business can use: ages 25–35 drive 45% of sales, the top 10% of products bring 60% of revenue, and 30% of customers repeat within 90 days. I turned that into pricing, inventory, delivery and retention recommendations.</p>
+        <div class="links">
+          <a href="https://github.com/Smritigit1202/Customer-Purchase-Analytics-Fashion-Industry-" target="_blank" rel="noopener"><i class="ti ti-brand-github"></i> Repo link</a>
+        </div>
+      </article>
+      <article class="project">
+        <div class="project-top"><span class="rank">#6</span><span><span class="cat">ai</span><span class="cat">product</span></span></div>
+        <h3>Multimodal Stroop Cognitive Game</h3><p>Cognitive tests are usually boring and single-input, so people disengage. I built a bilingual Stroop game playable by click, keyboard, speech, gesture, QR and camera colour detection, logging response time and efficiency to CSV/SQLite. It became the basis of my Springer paper.</p>
+        <div class="links">
+          <a href="https://github.com/Smritigit1202/Stroop-Game-using-Python" target="_blank" rel="noopener"><i class="ti ti-brand-github"></i> Repo link</a>
+        </div>
+      </article>
+      <article class="project">
+        <div class="project-top"><span class="rank">#7</span><span><span class="cat">ai</span></span></div>
+        <h3>Self-Healing Neural Networks (SHNN)</h3><p>Deployed models degrade, and full retraining is slow and expensive. SHNN detects inference-time degradation, isolates the defective block with 93% accuracy and repairs only that part, verified before it goes live — backed by baselines, ablations and latency analysis.</p>
+        <div class="links">
+          <a href="https://github.com/Smritigit1202/selfhealingneuralnetwork" target="_blank" rel="noopener"><i class="ti ti-brand-github"></i> Repo link</a>
+        </div>
+      </article>
+      <article class="project">
+        <div class="project-top"><span class="rank">#8</span><span><span class="cat">ai</span></span></div>
+        <h3>Explainable AI — Fuzzy Reasoning &amp; Meta-Reflection</h3><p>AI systems that cannot say “I am not sure” are hard to trust. This project combines deep learning with fuzzy reasoning and meta-reflection so the model estimates its own confidence and flags low-confidence decisions instead of presenting them as certain.</p>
+        <div class="links">
+          <a href="https://github.com/Smritigit1202/integrating-deep-learning-fuzzy-reasoning-and-meta-reflection-for-explainable-ai-decisions" target="_blank" rel="noopener"><i class="ti ti-brand-github"></i> Repo link</a>
+        </div>
+      </article>
+      <article class="project">
+        <div class="project-top"><span class="rank">#9</span><span><span class="cat">product</span><span class="cat">analytics</span></span></div>
+        <h3>DollarDash — Budget Tracker</h3><p>Personal money gets scattered across notes, bills and memory. DollarDash brings income and expense tracking, reports, invoices and bill reminders into one budget product — a complete fintech flow, designed and built end to end.</p>
+        <div class="links">
+          <a href="https://github.com/Smritigit1202/dollardash-" target="_blank" rel="noopener"><i class="ti ti-brand-github"></i> Repo link</a>
+        </div>
+      </article>
+      <article class="project">
+        <div class="project-top"><span class="rank">#10</span><span><span class="cat">ai</span><span class="cat">product</span></span></div>
+        <h3>BCI-EMG Armband for Wheelchair Control</h3><p>For someone with limited mobility, even small independence matters. I prototyped a wireless EMG armband that reads muscle signals and converts them into wheelchair direction commands — assistive technology across hardware, signals and software.</p>
+        <div class="links">
+          <a href="https://github.com/Smritigit1202/bci-emg-project" target="_blank" rel="noopener"><i class="ti ti-brand-github"></i> Repo link</a>
+        </div>
+      </article>
+    </div>
+    <noscript><p class="project-note">Browse all repositories on <a href="https://github.com/Smritigit1202?tab=repositories">GitHub</a>.</p></noscript>
+  </section>
+
+  <!-- ================= RESEARCH ================= -->
+  <section class="section" id="section-research">
+    <div class="sec-head"><i class="ti ti-book"></i><h2>Research</h2></div>
+
+    <article class="card">
+      <span class="badge">Paper 1 · Under review — IEEE</span>
+      <div class="card-title">Self-Healing Neural Networks (SHNN)</div>
+      <div class="card-sub">Fault-aware deep learning · December 2025</div>
+      <div class="card-text">
+        <strong>Problem:</strong> a deployed neural network can silently degrade, and retraining the whole model is slow,
+        costly and risky. <strong>What I did:</strong> SHNN monitors inference, detects degradation, isolates the defective
+        block with <strong>93% isolation accuracy</strong>, and applies a localised, verifier-checked repair to only that part.
+        <strong>Why it matters:</strong> the model recovers in production <strong>without full retraining</strong> — the same
+        reliability thinking AI products need after launch, not just at launch.
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="badge">Paper 2 · Springer Conference Paper</span>
+      <div class="card-title">Gamification-Driven Cognitive Testing: Integration of Gesture, Speech, and Visual Modalities</div>
+      <div class="card-sub">Smriti Aggarwal, Abhishek Mittal &amp; Suma Dawn · From my DRID neuro-game internship</div>
+      <div class="card-text">
+        <strong>Problem:</strong> standard cognitive tests are repetitive, so children and patients with ADHD or memory
+        impairment disengage before the test measures anything useful. <strong>What I did:</strong> during my DRID neuro-game
+        internship, I built gamified tests combining <strong>gesture, speech and visual interaction</strong> — including Stroop
+        and digit-span tasks — and evaluated them across <strong>50+ controlled trials</strong>.
+        <strong>Why it matters:</strong> engagement is a product feature: a test people actually finish produces data
+        clinicians can trust.
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= AWARDS & LEADERSHIP ================= -->
+  <section class="section" id="section-awards">
+    <div class="sec-head"><i class="ti ti-trophy"></i><h2>Awards &amp; Leadership</h2></div>
+
+    <p class="subhead">Awards</p>
+    <div class="card">
+      <div class="item"><div class="item-icon"><i class="ti ti-medal"></i></div>
+        <div><div class="item-title">Pitch Perfect Innovation Challenge 2023 — Winner</div>
+        <div class="item-desc">Won with a product strategy to increase OTT engagement and screen time by 40% — prioritising features by user behaviour, not by what was easiest to build. <a href="https://www.linkedin.com/posts/smriti-aggarwal-94210825a_entrepreneurship-innovation-rank1-activity-7219031587898679297-Zwoy/" target="_blank" rel="noopener">View →</a></div></div></div>
+      <div class="item"><div class="item-icon"><i class="ti ti-award"></i></div>
+        <div><div class="item-title">Adobe GenSolve 2024 — Finalist, Top 5%</div>
+        <div class="item-desc">Top 5% finalist. Built computer-vision curve analysis and shape recognition at 80% accuracy, deployed as an interactive Streamlit app. <a href="https://www.linkedin.com/posts/smriti-aggarwal-94210825a_adobegenai-hackathon-innovation-activity-7233874912401104896-I2yk/" target="_blank" rel="noopener">View →</a></div></div></div>
+      <div class="item"><div class="item-icon"><i class="ti ti-star"></i></div>
+        <div><div class="item-title">ZS Campus Beats Tech Challenge 2025</div>
+        <div class="item-desc">Finished among the top 125 winning teams out of 1,00,000+ participants in ZS’s data and technology challenge. <a href="https://www.linkedin.com/posts/smriti-aggarwal-94210825a_zscampusbeats-techchallenge-teamwork-activity-7333867421797163008-Dq4v/" target="_blank" rel="noopener">View →</a></div></div></div>
+      <div class="item"><div class="item-icon"><i class="ti ti-certificate"></i></div>
+        <div><div class="item-title">Letter of Recommendation from the Dean</div>
+        <div class="item-desc">A personal Letter of Recommendation from the Dean, recognising both academic excellence and management skills — not grades alone. <a href="https://www.linkedin.com/in/smriti-aggarwal-94210825a/overlay/Certifications/1063870687/treasury/?profileId=ACoAAD-7Z0IB4gESKXij-vqKox3s_wHv_-H7A9k" target="_blank" rel="noopener">View →</a></div></div></div>
+      <div class="item"><div class="item-icon"><i class="ti ti-car"></i></div>
+        <div><div class="item-title">Vidyut ECE Competition — Top 10</div>
+        <div class="item-desc">Top 10 finish for an EMG-based car controlled by muscle signals — assistive-technology thinking applied to a working prototype. <a href="https://lnkd.in/p/dsMav6te" target="_blank" rel="noopener">View →</a></div></div></div>
+      <div class="item"><div class="item-icon"><i class="ti ti-shield-lock"></i></div>
+        <div><div class="item-title">Cybersecurity Challenge — Winner, Datapro Computers</div>
+        <div class="item-desc">Winner of the cybersecurity challenge at Datapro Computers, solving security problems under competition conditions. <a href="https://lnkd.in/p/d_xyarSt" target="_blank" rel="noopener">View →</a></div></div></div>
+      <div class="item"><div class="item-icon"><i class="ti ti-steering-wheel"></i></div>
+        <div><div class="item-title">NXP Smart Car Challenge — Finalist</div>
+        <div class="item-desc">Finalist. Designed and simulated a smart car in Gazebo with ROS, validating behaviour in simulation before hardware.</div></div></div>
+      <div class="item"><div class="item-icon"><i class="ti ti-git-pull-request"></i></div>
+        <div><div class="item-title">Hacktoberfest 2023 — Open-Source Contributor</div>
+        <div class="item-desc">Contributed pull requests to open-source projects during Hacktoberfest 2023 — collaborating in public codebases, with real code review. <a href="https://lnkd.in/p/daC9PQfn" target="_blank" rel="noopener">View →</a></div></div></div>
+      <div class="item"><div class="item-icon"><i class="ti ti-code"></i></div>
+        <div><div class="item-title">Advent of Code 2024 · 500+ DSA problems</div>
+        <div class="item-desc">Earned all 50 stars with a global rank under 1000, alongside 500+ DSA problems solved — consistency over a full month of daily problems. <a href="https://www.linkedin.com/posts/smriti-aggarwal-94210825a_aoc24-activity-7280162747059785728-zFQc/" target="_blank" rel="noopener">View →</a></div></div></div>
+    </div>
+
+    <p class="subhead">Leadership</p>
+    <article class="card">
+      <div class="card-title">Chairperson — National Service Scheme (NSS), JIIT</div>
+      <div class="card-sub"><a href="https://www.linkedin.com/posts/nss-jiit_nss-nssjiit62-coreteam-activity-7190000945802469378-Engi/" target="_blank" rel="noopener">View post →</a></div>
+      <div class="card-text">Led 10+ large-scale community projects impacting 500+ people and completed 240+ service hours — planning, teams, budgets and delivery, run like a product.</div>
+    </article>
+    <article class="card">
+      <div class="card-title">Director — Hult Prize Organisation, JIIT</div>
+      <div class="card-sub"><a href="https://www.linkedin.com/posts/hultprizeindia_meet-the-leaders-shaping-tomorrow-our-activity-7259104593358331904-6Tml/" target="_blank" rel="noopener">View post →</a></div>
+      <div class="card-text">Guided 50+ participants building business, technology and social-impact ventures, from problem discovery to pitch.</div>
+    </article>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="section" id="section-contact">
+    <div class="sec-head"><i class="ti ti-mail"></i><h2>Get in Touch</h2></div>
+    <div class="card">
+      <p class="card-text" style="margin-bottom:20px">
+        Interested in <strong>Associate Product Manager, Product Analyst and AI Product</strong> roles.
+        Write your message below — it will open in your email app, addressed to me.
+      </p>
+      <form id="contactForm">
+        <div>
+          <label for="cf-name">Your name</label>
+          <input id="cf-name" name="name" type="text" placeholder="Your name" required>
+        </div>
+        <div>
+          <label for="cf-email">Your email</label>
+          <input id="cf-email" name="email" type="email" placeholder="you@example.com" required>
+        </div>
+        <div>
+          <label for="cf-message">Your message</label>
+          <textarea id="cf-message" name="message" rows="5" placeholder="Hi Smriti, I'd like to discuss…" required></textarea>
+        </div>
+        <button class="send-btn" type="submit"><i class="ti ti-send"></i> Send message</button>
+      </form>
+      <p class="direct">Or write directly to <a href="mailto:smritiaggarwal1202@gmail.com">smritiaggarwal1202@gmail.com</a>
+        · <a href="https://www.linkedin.com/in/smriti-aggarwal-94210825a/" target="_blank" rel="noopener">LinkedIn</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> Smriti Aggarwal · AI Product &amp; Analytics</footer>
+
+<script>
+'use strict';
+/* ============================================================
+   EDIT THIS ONE LINE when you share your resume Drive link:
+   ============================================================ */
+const RESUME_DRIVE_LINK = 'https://drive.google.com/drive/folders/19eBP3cibSw54R2JVkjJAzcCI7VYCglB8?usp=drive_link';
+
+const GITHUB_USER = 'Smritigit1202';
+const API_URL = `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated&type=owner`;
+const CACHE_KEY = 'smriti-github-repos-v2';
+const CACHE_MS = 60 * 60 * 1000;
+
+/* Known best work gets a head start + clean titles/descriptions.
+   New repos can still enter the top 10 through relevance scoring. */
+const CURATED = {
+  'spendoptix-inventory-explorer': {score:120,liveUrl:'https://smritigit1202.github.io/SpendOptix-Inventory-Explorer/',title:'SpendOptix — Inventory Explorer',cats:['product','analytics'],
+    desc:'Media planners struggle to compare ad inventory when half the numbers are estimates. I built a live explorer to filter inventory and audiences, compare CPM and metro reach, and shortlist options — with known vs estimated data clearly labelled, so every decision shows how much it can be trusted.'},
+  'ajaia-ai-video-detection-': {score:118,liveUrl:'https://smritigit1202.github.io/Ajaia-AI-video-Detection-/',title:'SidelineReel — AI Highlight Assignment',cats:['product','ai','analytics'],
+    desc:'AI player identification in youth-sports highlights will sometimes be wrong — the product question is what happens then. I wrote the PRD and roadmap, defined funnel metrics honestly, and prototyped confidence thresholds that route uncertain identifications to human review before anything is published.'},
+  'spendoptix-assignment': {score:112,title:'SpendOptix — Inventory Data Trust Audit',cats:['analytics','product'],
+    desc:'Ad inventory data cannot be trusted blindly. I audited sellers against ads.txt, app-ads.txt and Google sellers.json, then classified each as Verified, Provisional or Insufficient-Data — a trust framework a buyer can actually act on.'},
+  'e-commerce-sales-analysis-': {score:110,title:'E-Commerce Sales Intelligence Dashboard',cats:['analytics','product'],
+    desc:'A Power BI dashboard over 500+ orders and 1,500+ transactions, with region and time filters for revenue, profit and AOV. I paired it with a PRD and roadmap, turning a reporting exercise into product decisions about where growth is really coming from.'},
+  'customer-purchase-analytics-fashion-industry-': {score:104,title:'Customer Purchase Analytics — Fashion',cats:['analytics'],
+    desc:'Fashion-retail purchase analysis with findings a business can use: ages 25–35 drive 45% of sales, the top 10% of products bring 60% of revenue, and 30% of customers repeat within 90 days. I turned that into pricing, inventory, delivery and retention recommendations.'},
+  'stroop-game-using-python': {score:102,title:'Multimodal Stroop Cognitive Game',cats:['ai','product'],
+    desc:'Cognitive tests are usually boring and single-input, so people disengage. I built a bilingual Stroop game playable by click, keyboard, speech, gesture, QR and camera colour detection, logging response time and efficiency to CSV/SQLite. It became the basis of my Springer paper.'},
+  'selfhealingneuralnetwork': {score:98,title:'Self-Healing Neural Networks (SHNN)',cats:['ai'],
+    desc:'Deployed models degrade, and full retraining is slow and expensive. SHNN detects inference-time degradation, isolates the defective block with 93% accuracy and repairs only that part, verified before it goes live — backed by baselines, ablations and latency analysis.'},
+  'integrating-deep-learning-fuzzy-reasoning-and-meta-reflection-for-explainable-ai-decisions': {score:88,title:'Explainable AI — Fuzzy Reasoning & Meta-Reflection',cats:['ai'],
+    desc:'AI systems that cannot say “I am not sure” are hard to trust. This project combines deep learning with fuzzy reasoning and meta-reflection so the model estimates its own confidence and flags low-confidence decisions instead of presenting them as certain.'},
+  'dollardash-': {score:86,title:'DollarDash — Budget Tracker',cats:['product','analytics'],
+    desc:'Personal money gets scattered across notes, bills and memory. DollarDash brings income and expense tracking, reports, invoices and bill reminders into one budget product — a complete fintech flow, designed and built end to end.'},
+  'bci-emg-project': {score:84,title:'BCI-EMG Armband for Wheelchair Control',cats:['ai','product'],
+    desc:'For someone with limited mobility, even small independence matters. I prototyped a wireless EMG armband that reads muscle signals and converts them into wheelchair direction commands — assistive technology across hardware, signals and software.'},
+  'digit-memory-game': {score:78,title:'Digit Span Memory Test',cats:['ai','product'],
+    desc:'Adaptive working-memory test with reverse recall, speech input and attention evaluation.'},
+  'curvtopia': {score:76,title:'Curvetopia — Shape Detection & Completion',cats:['ai'],allowFork:true,
+    desc:'Adobe GenSolve computer-vision project deployed as an interactive Streamlit app.'},
+  'pok-predict-machine-learning-deep-learning-analysis': {score:68,title:'PokéPredict — ML & Deep Learning Analysis',cats:['ai','analytics'],
+    desc:'Compared ML and deep-learning models on 800 records, reaching above 80% accuracy.'},
+  'estimating-wireless-channels-and-reconstructing-bpsk-signals-using-3d-cnns': {score:62,title:'3D-CNN Wireless Channel Estimation',cats:['ai'],
+    desc:'Deep learning to estimate wireless channel effects and reconstruct distorted BPSK signals.'},
+  'zomato-frontend-clone': {score:56,title:'Zomato Frontend Clone',cats:['product'],
+    desc:'React recreation of food-ordering, dining-reservation and notification flows.'}
+};
+const EXCLUDE = new Set(['smritigit1202','smritiagg','portfolio-website-','jiit-question-papers',
+  'snake-game','timetable-maker-using-c-','frontend-projects','library-manag-system','tinderswip-reactnative']);
+const KEYWORDS = [['product',18],['analytics',18],['analysis',12],['dashboard',14],['ai',14],['llm',16],
+  ['agent',16],['rag',14],['nlp',12],['machine learning',12],['deep learning',12],['neural',12],
+  ['automation',12],['data',8],['growth',10],['funnel',14],['retention',14],['segmentation',12],
+  ['inventory',10],['customer',8],['sales',8],['budget',8],['cognitive',8],['computer vision',10],['prediction',8]];
+const FALLBACK = Object.entries(CURATED).slice(0,12).map(([name,c])=>({
+  name,description:c.desc,html_url:`https://github.com/${GITHUB_USER}/${name}`,
+  homepage:name==='curvtopia'?'https://adobe-gensolve.streamlit.app/':null,
+  has_pages:['spendoptix-inventory-explorer','ajaia-ai-video-detection-'].includes(name),
+  language:'Python',stargazers_count:0,forks_count:0,fork:!!c.allowFork,archived:false,topics:[],
+  updated_at:new Date().toISOString()
+}));
+
+const $ = s => document.querySelector(s);
+const escapeHTML = v => String(v ?? '').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function safeURL(v){ try{const u=new URL(v);return u.protocol==='https:'?u.href:null;}catch{return null;} }
+function liveURL(repo){
+  const c=CURATED[repo.name.toLowerCase()];
+  return safeURL(c?.liveUrl)||safeURL(repo.homepage)||
+    (repo.has_pages?`https://${GITHUB_USER.toLowerCase()}.github.io/${encodeURIComponent(repo.name)}/`:null);
+}
+function categories(repo){
+  const c=CURATED[repo.name.toLowerCase()]; if(c?.cats) return c.cats;
+  const t=`${repo.name} ${repo.description||''} ${(repo.topics||[]).join(' ')}`.toLowerCase(),cats=[];
+  if(/product|inventory|budget|dashboard|clone|task|game|tracker/.test(t))cats.push('product');
+  if(/\bai\b|neural|deep|nlp|machine|fuzzy|explainable|cnn|emg|gesture|speech|vision/.test(t))cats.push('ai');
+  if(/analytics|analysis|sales|customer|data|predict|dashboard/.test(t))cats.push('analytics');
+  return cats.length?cats:['product'];
+}
+function scoreRepo(repo){
+  const key=repo.name.toLowerCase(),c=CURATED[key]; let score=c?.score||0;
+  const text=`${repo.name.replace(/[-_]/g,' ')} ${repo.description||''} ${(repo.topics||[]).join(' ')}`.toLowerCase();
+  let kw=0; for(const [w,p] of KEYWORDS) if(text.includes(w)) kw+=p;
+  score += c ? Math.min(kw,10) : kw;
+  if(liveURL(repo)) score+=10;
+  if(repo.description) score+=3;
+  score+=Math.min((repo.stargazers_count||0)*2,10)+Math.min((repo.forks_count||0)*3,9);
+  const age=(Date.now()-new Date(repo.updated_at||repo.pushed_at||0))/864e5;
+  if(age<90)score+=6; else if(age<365)score+=3;
+  if(repo.archived)score-=60;
+  if(/assignment|clone/.test(key)&&!c)score-=12;
+  return score;
+}
+function ranked(repos){
+  return repos.filter(r=>r&&r.name&&!r.private&&!EXCLUDE.has(r.name.toLowerCase())&&
+      (!r.fork||CURATED[r.name.toLowerCase()]?.allowFork))
+    .map(r=>({...r,_score:scoreRepo(r),_cats:categories(r),_live:liveURL(r)}))
+    .sort((a,b)=>b._score-a._score||new Date(b.updated_at)-new Date(a.updated_at));
+}
+function renderProjects(list){
+  $('#projectGrid').innerHTML=list.slice(0,10).map((r,i)=>{
+    const desc=CURATED[r.name.toLowerCase()]?.desc||r.description||'Open the repository for the full write-up.';
+    const title=CURATED[r.name.toLowerCase()]?.title||
+      r.name.replace(/[-_]+/g,' ').trim().replace(/\b\w/g,ch=>ch.toUpperCase());
+    const updated=r.updated_at?new Date(r.updated_at).toLocaleDateString('en-IN',{month:'short',year:'numeric'}):'';
+    return `<article class="project">
+      <div class="project-top"><span class="rank">#${i+1}</span>
+      <span>${r._cats.map(c=>`<span class="cat">${escapeHTML(c)}</span>`).join('')}</span></div>
+      <h3>${escapeHTML(title)}</h3><p>${escapeHTML(desc)}</p>
+      <div class="meta">${r.language?`<span><i class="ti ti-code"></i> ${escapeHTML(r.language)}</span>`:''}
+      <span><i class="ti ti-star"></i> ${r.stargazers_count||0}</span>
+      ${updated?`<span><i class="ti ti-clock"></i> ${escapeHTML(updated)}</span>`:''}</div>
+      <div class="links">
+        <a href="${escapeHTML(safeURL(r.html_url)||'#')}" target="_blank" rel="noopener"><i class="ti ti-brand-github"></i> Repo link</a>
+        ${r._live?`<a class="live" href="${escapeHTML(r._live)}" target="_blank" rel="noopener"><i class="ti ti-external-link"></i> Live link</a>`:''}
+      </div></article>`;
+  }).join('');
+}
+let projectsLoaded=false;
+async function loadProjects(){
+  if(projectsLoaded) return; projectsLoaded=true;
+  try{
+    let repos=null;
+    try{
+      const cached=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');
+      if(cached&&Date.now()-cached.at<CACHE_MS) repos=cached.repos;
+    }catch{}
+    if(!repos){
+      const res=await fetch(API_URL,{headers:{Accept:'application/vnd.github+json'}});
+      if(!res.ok) throw new Error(res.status);
+      repos=await res.json();
+      try{localStorage.setItem(CACHE_KEY,JSON.stringify({at:Date.now(),repos}));}catch{}
+    }
+    renderProjects(ranked(repos));
+  }catch{
+    /* Keep the hard-coded top 10 already on the page. */
+    $('#projectStatus').textContent='My top 10 GitHub projects for product, AI and analytics.';
+  }
+}
+
+/* ---------- One section at a time ---------- */
+let current=null;
+function openSection(id){
+  const sec=document.getElementById('section-'+id);
+  if(!sec) return;
+  const closing=current===id;
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('[data-section]').forEach(b=>b.classList.toggle('active',!closing&&b.dataset.section===id));
+  current=closing?null:id;
+  if(closing){ window.scrollTo({top:0,behavior:'smooth'}); history.replaceState(null,'',' '); return; }
+  sec.classList.add('active');
+  history.replaceState(null,'','#'+id);
+  if(id==='projects') loadProjects();
+  setTimeout(()=>sec.scrollIntoView({behavior:'smooth',block:'start'}),60);
+}
+document.querySelectorAll('[data-section]').forEach(b=>
+  b.addEventListener('click',()=>{ setNav(false); openSection(b.dataset.section); }));
+const startHash=location.hash.replace('#','');
+if(startHash&&document.getElementById('section-'+startHash)) openSection(startHash);
+
+/* ---------- Side nav ---------- */
+const ham=$('#ham'),nav=$('#sidenav'),overlay=$('#overlay');
+function setNav(open){
+  ham.classList.toggle('open',open);nav.classList.toggle('open',open);overlay.classList.toggle('open',open);
+  ham.setAttribute('aria-expanded',String(open));
+}
+ham.addEventListener('click',()=>setNav(!nav.classList.contains('open')));
+overlay.addEventListener('click',()=>setNav(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setNav(false);});
+
+/* ---------- Resume icon ---------- */
+const resumeBtn=$('#resumeBtn');
+if(/^https:\/\//.test(RESUME_DRIVE_LINK)) resumeBtn.href=RESUME_DRIVE_LINK;
+else resumeBtn.addEventListener('click',e=>{e.preventDefault();alert('Resume link coming soon — please email me and I will share it right away.');});
+
+/* ---------- Contact form -> mailto ---------- */
+$('#contactForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#cf-name').value.trim(),email=$('#cf-email').value.trim(),msg=$('#cf-message').value.trim();
+  const subject=encodeURIComponent(`Hello Smriti — from ${name}`);
+  const body=encodeURIComponent(`${msg}\n\n— ${name}\n${email}`);
+  location.href=`mailto:smritiaggarwal1202@gmail.com?subject=${subject}&body=${body}`;
+});
+
+/* ---------- Typing roles ---------- */
+const roles=['Associate Product Manager','AI Product Builder','Product Analyst','Analytics & Automation'];
+const typed=$('#typed');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){ typed.textContent=roles[0]; }
+else{
+  let ri=0,ci=roles[0].length,deleting=true;
+  (function type(){
+    const word=roles[ri]; typed.textContent=word.slice(0,ci);
+    if(deleting){ci--;if(ci===0){deleting=false;ri=(ri+1)%roles.length;}}
+    else{ci++;if(ci===word.length){deleting=true;setTimeout(type,1900);return;}}
+    setTimeout(type,deleting?42:78);
+  })();
+}
+$('#year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
